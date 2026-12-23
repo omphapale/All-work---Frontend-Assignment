@@ -668,3 +668,84 @@ nav .nav-label:first-child {
   gap: 12px;
 }
 
+.due-label {
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.team-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 19px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.team-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+}
+
+.team-member {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.team-avatar {
+  width: 39px;
+  height: 39px;
+  background: var(--purple-soft);
+  color: var(--purple);
+  font-size: 11px;
+}
+
+.team-member h3 {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.team-member p {
+  color: var(--text-muted);
+  font-size: 10px;
+  margin-top: 2px;
+}
+
+.team-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--border);
+  margin-top: 19px;
+  padding-top: 15px;
+}
+
+.team-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.team-stats > div:not(:first-child) {
+  padding-left: 12px;
+  border-left: 1px solid var(--border);
+}
+
+.team-stats strong {
+  font-family: "Manrope", sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.team-stats span {
+  color: var(--text-muted);
+  font-size: 10px;
+}
