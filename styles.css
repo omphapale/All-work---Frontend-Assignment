@@ -109,3 +109,17 @@ a {
   background: var(--primary-soft);
   color: var(--primary);
 }
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 27px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+}
