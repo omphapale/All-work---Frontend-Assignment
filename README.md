@@ -102,3 +102,15 @@ Responsive CSS breakpoints adjust the layout, navigation, cards, and data sectio
 ## Author
 
 **Omkar Phapale**
+
+## Changes Made and Reasons
+
+- Removed: Unnecessary visual clutter, redundant spacing, and elements that did not contribute directly to the dashboard's main purpose. This improves readability and keeps the interface focused.
+
+- Grouped: Related information into clear sections, including dashboard statistics, items requiring attention, priority work items, team workload, and the main work-items table. This makes information easier to scan and understand.
+
+- Moved: Important summary information and urgent items toward the top of the dashboard, while detailed work-item information and filtering controls are positioned in the main content area. This helps users identify important updates quickly before reviewing individual records.
+
+- Organized: People and client information separately from work-item data using structured JSON files. This improves maintainability and makes future updates easier.
+
+- Improved: Responsive layouts for desktop, tablet, and mobile screens, along with visible keyboard-focus indicators and reduced-motion support. This improves accessibility and usability across devices.
