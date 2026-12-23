@@ -122,3 +122,21 @@ function initializeDashboard() {
   setupTheme();
 }
 
+function renderHeader() {
+  const date = new Date(`${today}T00:00:00Z`);
+
+  document.getElementById("today-label").textContent =
+    date.toLocaleDateString("en-US", {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+      timeZone: "UTC"
+    });
+
+  document.getElementById("greeting").textContent =
+    "Good morning, Riya.";
+
+  document.getElementById("subtitle").textContent =
+    `${allItems.length} work items across ${clients.length} clients`;
+}
+
