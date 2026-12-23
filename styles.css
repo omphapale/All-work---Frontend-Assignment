@@ -252,3 +252,25 @@ nav .nav-label:first-child {
   justify-content: space-between;
   border-bottom: 1px solid var(--border);
 }
+
+.breadcrumb {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.breadcrumb span {
+  padding: 0 9px;
+  color: var(--text-muted);
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.today-label {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
