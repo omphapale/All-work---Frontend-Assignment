@@ -533,3 +533,138 @@ nav .nav-label:first-child {
   min-width: 80px;
   text-align: right;
 }
+
+.view-all {
+  display: block;
+  padding: 13px 19px;
+  border-top: 1px solid var(--border);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+
+.view-all:hover {
+  background: var(--primary-soft);
+}
+
+.status,
+.priority {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status.todo {
+  background: var(--surface-hover);
+  color: var(--text-secondary);
+}
+
+.status.in_progress {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.status.client_review {
+  background: var(--purple-soft);
+  color: var(--purple);
+}
+
+.status.blocked {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.status.done {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.priority.urgent {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.priority.high {
+  background: var(--orange-soft);
+  color: var(--orange);
+}
+
+.priority.normal {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.priority.low {
+  background: var(--surface-hover);
+  color: var(--text-secondary);
+}
+
+.due {
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.due.is-overdue {
+  color: var(--red);
+}
+
+.overdue-label {
+  display: block;
+  color: var(--red);
+  font-size: 9px;
+  margin-top: 3px;
+}
+
+.priority-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 19px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+}
+
+.priority-item:last-of-type {
+  border-bottom: none;
+}
+
+.priority-date {
+  width: 43px;
+  height: 47px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-radius: 9px;
+}
+
+.priority-date strong {
+  font-family: "Manrope", sans-serif;
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+.priority-date span {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.priority-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
