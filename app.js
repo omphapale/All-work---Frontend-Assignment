@@ -140,3 +140,27 @@ function renderHeader() {
     `${allItems.length} work items across ${clients.length} clients`;
 }
 
+function renderStats() {
+  const total = allItems.length;
+
+  const inProgress = allItems.filter(
+    item => item.status === "in_progress"
+  ).length;
+
+  const overdue = allItems.filter(isOverdue).length;
+
+  const blocked = allItems.filter(
+    item => item.status === "blocked"
+  ).length;
+
+  document.getElementById("total-count").textContent = total;
+
+  document.getElementById("progress-count").textContent =
+    inProgress;
+
+  document.getElementById("overdue-count").textContent =
+    overdue;
+
+  document.getElementById("blocked-count").textContent =
+    blocked;
+}
