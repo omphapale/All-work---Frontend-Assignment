@@ -274,3 +274,21 @@ nav .nav-label:first-child {
   font-size: 12px;
   font-weight: 600;
 }
+
+.theme-toggle {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 9px;
+  font-size: 17px;
+  transition: 0.2s;
+}
+
+.theme-toggle:hover {
+  background: var(--surface-hover);
+  border-color: var(--primary);
+}
