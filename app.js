@@ -533,3 +533,29 @@ function renderTable(items) {
     `Showing ${items.length} of ${allItems.length} work items`;
 }
 
+function setupTheme() {
+  const button = document.getElementById("theme-toggle");
+
+  const savedTheme = localStorage.getItem("workspace-theme");
+
+  if (savedTheme) {
+    document.documentElement.dataset.theme = savedTheme;
+  }
+
+  updateThemeButton();
+
+  button.addEventListener("click", () => {
+    const currentTheme =
+      document.documentElement.dataset.theme || "light";
+
+    const nextTheme =
+      currentTheme === "dark" ? "light" : "dark";
+
+    document.documentElement.dataset.theme = nextTheme;
+
+    localStorage.setItem("workspace-theme", nextTheme);
+
+    updateThemeButton();
+  });
+}
+
