@@ -164,3 +164,372 @@ function renderStats() {
   document.getElementById("blocked-count").textContent =
     blocked;
 }
+
+function renderAttention() {
+  const attentionItems = allItems
+    .filter(item =>
+      item.status !== "done" &&
+      (
+        isOverdue(item) ||
+        item.status === "blocked" ||
+        item.priority === "urgent"
+      )
+    )
+    .sort((a, b) => {
+      return getTaskUrgency(a) - getTaskUrgency(b)
+        || a.due.localeCompare(b.due);
+    });
+
+  const container = document.getElementById("attention-list");
+
+  document.getElementById("attention-count").textContent =
+    `${attentionItems.length} items`;
+
+  if (attentionItems.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <h3>All clear!</h3>
+        <p>No overdue, blocked or urgent active work.</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = attentionItems.slice(0, 6).map(item => {
+    let reason = "";
+
+    if (isOverdue(item)) {
+      reason = "Overdue";
+    } else if (item.status === "blocked") {
+      reason = "Blocked";
+    } else {
+      reason = "Urgent priority";
+    }
+
+    return `
+      <article class="attention-item">
+
+        <div class="attention-indicator ${isOverdue(item) ? "overdue" : item.status === "blocked" ? "blocked" : "urgent"}"></div>
+
+        <div class="attention-content">
+          <h3>${escapeHtml(item.title)}</h3>
+
+          <p>
+            ${escapeHtml(item.client)} ·
+            ${escapeHtml(item.brand)}
+          </p>
+        </div>
+
+        <div class="attention-meta">
+          <span class="priority ${escapeHtml(item.priority)}">
+            ${escapeHtml(item.priority)}
+          </span>
+
+          <span class="due ${isOverdue(item) ? "is-overdue" : ""}">
+            ${formatDue(item.due)}
+          </span>
+
+          <span class="attention-reason">
+            ${reason}
+          </span>
+        </div>
+
+      </article>
+    `;
+  }).join("");
+
+  if (attentionItems.length > 6) {
+    container.innerHTML += `
+      <a href="#all-work" class="view-all">
+        View all ${attentionItems.length} attention items →
+      </a>
+    `;
+  }
+}
+
+function renderPriorities() {
+  const priorityItems = allItems
+    .filter(item => {
+      const days = daysUntil(item.due);
+
+      return item.status !== "done" &&
+        days >= 0 &&
+        days <= 7;
+    })
+    .sort((a, b) => {
+      return a.due.localeCompare(b.due)
+        || getPriorityRank(a.priority) - getPriorityRank(b.priority);
+    });
+
+  const container = document.getElementById("priority-list");
+
+  if (priorityItems.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <h3>No upcoming tasks</h3>
+        <p>There is no active work due in the next seven days.</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = priorityItems.slice(0, 8).map(item => {
+    const days = daysUntil(item.due);
+
+    let dueLabel = "";
+
+    if (days === 0) {
+      dueLabel = "Due today";
+    } else if (days === 1) {
+      dueLabel = "Due tomorrow";
+    } else {
+      dueLabel = `Due in ${days} days`;
+    }
+
+    return `
+      <article class="priority-item">
+
+        <div class="priority-date">
+          <strong>${item.due.slice(8, 10)}</strong>
+          <span>${MONTHS[Number(item.due.slice(5, 7)) - 1]}</span>
+        </div>
+
+        <div class="priority-content">
+          <h3>${escapeHtml(item.title)}</h3>
+
+          <p>
+            ${escapeHtml(item.client)} ·
+            ${escapeHtml(getOwnerNames(item))}
+          </p>
+        </div>
+
+        <div class="priority-meta">
+          <span class="status ${escapeHtml(item.status)}">
+            ${STATUS_LABELS[item.status]}
+          </span>
+
+          <span class="due-label">${dueLabel}</span>
+        </div>
+
+      </article>
+    `;
+  }).join("");
+
+  if (priorityItems.length > 8) {
+    container.innerHTML += `
+      <a href="#all-work" class="view-all">
+        View all ${priorityItems.length} upcoming tasks →
+      </a>
+    `;
+  }
+}
+
+function renderTeam() {
+  const container = document.getElementById("team-grid");
+
+  const workload = people.map(person => {
+    const assigned = allItems.filter(item =>
+      item.owners.includes(person.initials) &&
+      item.status !== "done"
+    );
+
+    const completed = allItems.filter(item =>
+      item.owners.includes(person.initials) &&
+      item.status === "done"
+    );
+
+    const overdue = assigned.filter(isOverdue).length;
+
+    return {
+      ...person,
+      active: assigned.length,
+      completed: completed.length,
+      overdue
+    };
+  }).sort((a, b) => b.active - a.active);
+
+  container.innerHTML = workload.map(person => `
+    <article class="team-card">
+
+      <div class="team-member">
+
+        <div class="team-avatar">
+          ${escapeHtml(person.initials)}
+        </div>
+
+        <div>
+          <h3>${escapeHtml(person.name)}</h3>
+          <p>${escapeHtml(person.role)}</p>
+        </div>
+
+      </div>
+
+      <div class="team-stats">
+
+        <div>
+          <strong>${person.active}</strong>
+          <span>Active</span>
+        </div>
+
+        <div>
+          <strong>${person.completed}</strong>
+          <span>Done</span>
+        </div>
+
+        <div>
+          <strong class="${person.overdue ? "danger-text" : ""}">
+            ${person.overdue}
+          </strong>
+          <span>Overdue</span>
+        </div>
+
+      </div>
+
+    </article>
+  `).join("");
+}
+
+function renderClientLinks() {
+  const container = document.getElementById("client-links");
+
+  container.innerHTML = clients.map(client => `
+    <a
+      class="nav-link client-link"
+      href="#all-work"
+      data-client="${escapeHtml(client.name)}">
+      <span>◇</span>
+      ${escapeHtml(client.name)}
+    </a>
+  `).join("");
+
+  container.addEventListener("click", event => {
+    const link = event.target.closest("[data-client]");
+
+    if (!link) return;
+
+    event.preventDefault();
+
+    document.getElementById("client-filter").value =
+      link.dataset.client;
+
+    renderTable(getFilteredItems());
+    document.getElementById("all-work").scrollIntoView({
+      behavior: "smooth"
+    });
+  });
+}
+
+function renderFilters() {
+  const filter = document.getElementById("client-filter");
+
+  filter.innerHTML += clients.map(client => `
+    <option value="${escapeHtml(client.name)}">
+      ${escapeHtml(client.name)}
+    </option>
+  `).join("");
+}
+
+function getFilteredItems() {
+  const search = document.getElementById("search-input")
+    .value.trim().toLowerCase();
+
+  const status = document.getElementById("status-filter").value;
+
+  const priority = document.getElementById("priority-filter").value;
+
+  const client = document.getElementById("client-filter").value;
+
+  return allItems.filter(item => {
+    const searchable = [
+      item.id,
+      item.title,
+      item.client,
+      item.brand,
+      item.type,
+      getOwnerNames(item),
+      item.owners.join(" ")
+    ].join(" ").toLowerCase();
+
+    return (
+      searchable.includes(search) &&
+      (status === "all" || item.status === status) &&
+      (priority === "all" || item.priority === priority) &&
+      (client === "all" || item.client === client)
+    );
+  });
+}
+
+
+function setupSearchAndFilters() {
+  [
+    "search-input",
+    "status-filter",
+    "priority-filter",
+    "client-filter"
+  ].forEach(id => {
+    const element = document.getElementById(id);
+
+    element.addEventListener(
+      id === "search-input" ? "input" : "change",
+      () => renderTable(getFilteredItems())
+    );
+  });
+}
+
+function renderTable(items) {
+  const container = document.getElementById("rows");
+  const emptyState = document.getElementById("empty-state");
+  const footer = document.getElementById("table-footer");
+
+  emptyState.hidden = items.length !== 0;
+
+  container.innerHTML = items.map(item => `
+    <tr class="${item.status === "done" ? "is-done" : ""}">
+
+      <td class="id">
+        ${escapeHtml(item.id)}
+      </td>
+
+      <td class="title">
+        ${escapeHtml(item.title)}
+      </td>
+
+      <td class="client">
+        <strong>${escapeHtml(item.client)}</strong>
+        <small class="table-brand">
+          ${escapeHtml(item.brand)}
+        </small>
+      </td>
+
+      <td>
+        <span class="status ${escapeHtml(item.status)}">
+          ${STATUS_LABELS[item.status]}
+        </span>
+      </td>
+
+      <td>
+        <span class="priority ${escapeHtml(item.priority)}">
+          ${escapeHtml(item.priority)}
+        </span>
+      </td>
+
+      <td class="owners">
+        ${item.owners.map(initials => `
+          <span class="owner-avatar" title="${escapeHtml(getPerson(initials)?.name || initials)}">
+            ${escapeHtml(initials)}
+          </span>
+        `).join("")}
+      </td>
+
+      <td class="due ${isOverdue(item) ? "is-overdue" : ""}">
+        ${formatDue(item.due)}
+        ${isOverdue(item) ? '<small class="overdue-label">Overdue</small>' : ""}
+      </td>
+
+    </tr>
+  `).join("");
+
+  footer.textContent =
+    `Showing ${items.length} of ${allItems.length} work items`;
+}
+
