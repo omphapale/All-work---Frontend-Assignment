@@ -559,3 +559,18 @@ function setupTheme() {
   });
 }
 
+function updateThemeButton() {
+  const button = document.getElementById("theme-toggle");
+
+  const isDark =
+    document.documentElement.dataset.theme === "dark";
+
+  button.textContent = isDark ? "☀" : "☾";
+
+  button.setAttribute(
+    "aria-label",
+    isDark ? "Switch to light mode" : "Switch to dark mode"
+  );
+}
+
+loadData();
