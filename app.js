@@ -47,3 +47,32 @@ function daysUntil(date) {
   return Math.round((end - start) / 86400000);
 }
 
+function getPerson(initials) {
+  return people.find(person => person.initials === initials);
+}
+
+
+function getOwnerNames(item) {
+  return item.owners
+    .map(initials => getPerson(initials)?.name || initials)
+    .join(", ");
+}
+
+
+function getPriorityRank(priority) {
+  return {
+    urgent: 0,
+    high: 1,
+    normal: 2,
+    low: 3
+  }[priority] ?? 4;
+}
+
+
+function getTaskUrgency(item) {
+  if (isOverdue(item)) return 0;
+  if (item.status === "blocked") return 1;
+  if (item.priority === "urgent") return 2;
+  return 3;
+}
+
