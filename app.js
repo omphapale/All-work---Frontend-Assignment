@@ -108,3 +108,17 @@ async function loadData() {
     `;
   }
 }
+
+function initializeDashboard() {
+  renderHeader();
+  renderStats();
+  renderAttention();
+  renderPriorities();
+  renderTeam();
+  renderClientLinks();
+  renderFilters();
+  renderTable(allItems);
+  setupSearchAndFilters();
+  setupTheme();
+}
+
