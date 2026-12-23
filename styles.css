@@ -448,3 +448,88 @@ nav .nav-label:first-child {
   font-weight: 700;
   white-space: nowrap;
 }
+
+.attention-list,
+.priority-list {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.attention-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px 19px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+}
+
+.attention-item:last-of-type {
+  border-bottom: none;
+}
+
+.attention-item:hover,
+.priority-item:hover {
+  background: var(--surface-soft);
+}
+
+.attention-indicator {
+  width: 4px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  background: var(--orange);
+}
+
+.attention-indicator.overdue {
+  background: var(--red);
+}
+
+.attention-indicator.blocked {
+  background: var(--orange);
+}
+
+.attention-indicator.urgent {
+  background: var(--purple);
+}
+
+.attention-content,
+.priority-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.attention-content h3,
+.priority-content h3 {
+  font-size: 13px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attention-content p,
+.priority-content p {
+  color: var(--text-muted);
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.attention-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.attention-reason {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-weight: 600;
+  min-width: 80px;
+  text-align: right;
+}
