@@ -193,3 +193,47 @@ nav .nav-label:first-child {
   background: var(--primary-soft);
   font-weight: 700;
 }
+
+.client-link {
+  font-size: 12px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  padding: 18px 5px 3px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.profile-avatar,
+.team-avatar,
+.owner-avatar {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.profile-avatar {
+  width: 37px;
+  height: 37px;
+  background: var(--purple-soft);
+  color: var(--purple);
+  font-size: 12px;
+}
+
+.sidebar-bottom strong {
+  display: block;
+  font-size: 12px;
+}
+
+.sidebar-bottom small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 11px;
+}
