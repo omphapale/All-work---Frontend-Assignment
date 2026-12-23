@@ -207,6 +207,83 @@
 
     </section>
 
+    <section class="dashboard-section" id="all-work">
+
+      <div class="section-heading">
+
+        <div>
+          <p class="eyebrow">PRODUCTION TRACKER</p>
+          <h2>All work items</h2>
+          <p class="section-description" id="subtitle">
+            Complete overview of production work.
+          </p>
+        </div>
+
+      </div>
+      
+      <div class="filter-bar">
+
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Search tasks, clients or owners..."
+          aria-label="Search work items">
+
+        <select id="status-filter" aria-label="Filter by status">
+          <option value="all">All statuses</option>
+          <option value="todo">To do</option>
+          <option value="in_progress">In progress</option>
+          <option value="client_review">Client review</option>
+          <option value="blocked">Blocked</option>
+          <option value="done">Done</option>
+        </select>
+
+        <select id="priority-filter" aria-label="Filter by priority">
+          <option value="all">All priorities</option>
+          <option value="urgent">Urgent</option>
+          <option value="high">High</option>
+          <option value="normal">Normal</option>
+          <option value="low">Low</option>
+        </select>
+
+        <select id="client-filter" aria-label="Filter by client">
+          <option value="all">All clients</option>
+        </select>
+
+      </div>
+      
+      <div class="table-container">
+
+        <table class="work-table">
+
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Work item</th>
+              <th>Client / Brand</th>
+              <th>Status</th>
+              <th>Priority</th>
+              <th>Owner</th>
+              <th>Due date</th>
+            </tr>
+          </thead>
+
+          <tbody id="rows"></tbody>
+
+        </table>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <h3>No work items found</h3>
+          <p>Try changing your search or filters.</p>
+        </div>
+
+      </div>
+
+      <div class="table-footer" id="table-footer"></div>
+
+    </section>
+
+
 
 
   </main>
