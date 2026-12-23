@@ -237,3 +237,18 @@ nav .nav-label:first-child {
   color: var(--text-muted);
   font-size: 11px;
 }
+
+.main {
+  margin-left: var(--sidebar-width);
+  padding: 0 42px;
+  max-width: 1700px;
+  min-height: 100vh;
+}
+
+.topbar {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
