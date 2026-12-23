@@ -123,3 +123,31 @@ a {
   flex-direction: column;
   z-index: 100;
 }
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 8px;
+  margin-bottom: 42px;
+  font-family: "Manrope", sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  background: var(--primary);
+  color: white;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.brand-dot {
+  color: var(--primary);
+}
