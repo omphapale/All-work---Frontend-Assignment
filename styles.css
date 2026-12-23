@@ -793,3 +793,110 @@ nav .nav-label:first-child {
   background: var(--surface);
   color: var(--text);
 }
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.work-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.work-table thead {
+  background: var(--surface-soft);
+}
+
+.work-table th {
+  padding: 14px 15px;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+
+.work-table td {
+  padding: 15px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 11px;
+  vertical-align: middle;
+}
+
+.work-table tbody tr {
+  transition: background 0.2s;
+}
+
+.work-table tbody tr:hover {
+  background: var(--surface-soft);
+}
+
+.work-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.work-table td.id {
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.work-table td.title {
+  color: var(--text);
+  font-weight: 700;
+  min-width: 180px;
+}
+
+.work-table td.client strong {
+  display: block;
+  color: var(--text);
+  font-size: 11px;
+}
+
+.table-brand {
+  display: block;
+  color: var(--text-muted);
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+.work-table .owners {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-top: 19px;
+  padding-bottom: 19px;
+}
+
+.owner-avatar {
+  width: 27px;
+  height: 27px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 2px solid var(--surface);
+  font-size: 9px;
+  cursor: default;
+}
+
+.work-table tr.is-done td.title {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--text-muted);
+}
+
+.table-footer {
+  padding: 13px 3px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
