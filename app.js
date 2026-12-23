@@ -76,3 +76,35 @@ function getTaskUrgency(item) {
   return 3;
 }
 
+async function loadData() {
+  try {
+    const [workResponse, peopleResponse] = await Promise.all([
+      fetch("data/work-items.json"),
+      fetch("data/people-and-clients.json")
+    ]);
+
+    if (!workResponse.ok || !peopleResponse.ok) {
+      throw new Error("Unable to load project data.");
+    }
+
+    const workData = await workResponse.json();
+    const peopleData = await peopleResponse.json();
+
+    today = workData.today;
+    allItems = workData.items;
+    people = peopleData.people;
+    clients = peopleData.clients;
+
+    initializeDashboard();
+
+  } catch (error) {
+    console.error(error);
+
+    document.querySelector(".main").innerHTML = `
+      <div class="error-state">
+        <h2>Unable to load dashboard</h2>
+        <p>Please check your JSON files and run the project using a local server.</p>
+      </div>
+    `;
+  }
+}
