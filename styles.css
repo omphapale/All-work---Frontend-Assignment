@@ -900,3 +900,42 @@ nav .nav-label:first-child {
   color: var(--text-muted);
   font-size: 11px;
 }
+
+.empty-state {
+  text-align: center;
+  padding: 35px 20px;
+}
+
+.empty-state h3 {
+  color: var(--text);
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.empty-state p {
+  color: var(--text-muted);
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+.error-state {
+  max-width: 500px;
+  margin: 100px auto;
+  padding: 35px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.error-state h2 {
+  font-family: "Manrope", sans-serif;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.error-state p {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
