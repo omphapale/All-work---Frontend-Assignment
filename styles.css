@@ -975,3 +975,42 @@ nav .nav-label:first-child {
   background: var(--text-muted);
 }
 
+@media screen and (max-width: 1100px) {
+
+  /* Main layout */
+  .main {
+    padding: 0 clamp(14px, 3vw, 30px);
+  }
+
+  /* Sidebar */
+  :root {
+    --sidebar-width: clamp(190px, 22vw, 250px);
+  }
+
+  /* Dashboard cards */
+  .stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: clamp(10px, 1.5vw, 16px);
+  }
+
+  .team-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+
+  /* Filters */
+  .filter-bar {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+
+  /* Navigation */
+  .nav-link {
+    font-size: 12px;
+  }
+
+  /* Attention section */
+  .attention-meta {
+    gap: 8px;
+  }
+
+}
+
